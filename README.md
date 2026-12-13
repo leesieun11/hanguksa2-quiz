@@ -5,7 +5,9 @@
 
 ## 사용 방법
 
-`index.html`을 브라우저로 열거나 GitHub Pages로 접속하면 바로 사용할 수 있습니다.
+웹: https://leesieun11.github.io/hanguksa2-quiz/
+
+또는 저장소의 `index.html`을 브라우저로 열 수 있습니다.
 
 ## 공개 사용
 
