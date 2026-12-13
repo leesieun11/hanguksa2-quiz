@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한국사2 퀴즈</title>
+  <style>
+    :root { --bg:#eef2f7; --card:#fff; --text:#172033; --muted:#64748b; --primary:#24558d; --good:#17734e; --bad:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--text); }
+    main { max-width:720px; margin:auto; padding:24px 16px 48px; }
+    h1 { margin:0 0 6px; font-size:28px; }
+    .sub { color:var(--muted); margin:0 0 18px; }
+    .card { background:var(--card); border:1px solid #d9e0ea; border-radius:12px; padding:20px; box-shadow:0 4px 18px rgba(30,50,80,.04); }
+    .tabs { display:flex; gap:8px; margin-bottom:14px; }
+    button { font:inherit; }
+    .tab, .choice, .primary { border:1px solid #cbd5e1; background:#fff; color:var(--text); border-radius:8px; cursor:pointer; }
+    .tab { padding:9px 12px; }
+    .tab.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; }
+    .row button { padding:8px 12px; }
+    .choice { width:100%; text-align:left; padding:12px 14px; margin-top:8px; }
+    .choice.correct { border-color:var(--good); background:#dff4ea; color:var(--good); }
+    .choice.wrong { border-color:var(--bad); background:#fdebea; color:var(--bad); }
+    .primary { border:0; background:var(--primary); color:#fff; padding:11px 16px; font-weight:700; }
+    .muted { color:var(--muted); }
+    .progress { height:7px; background:#dfe5ed; border-radius:99px; overflow:hidden; margin-bottom:16px; }
+    .progress i { display:block; height:100%; background:var(--primary); width:0; transition:.2s; }
+    .feedback { margin-top:14px; padding:12px 14px; border-radius:8px; line-height:1.55; }
+    .feedback.good { background:#dff4ea; color:var(--good); }
+    .feedback.bad { background:#fdebea; color:var(--bad); }
+    .hidden { display:none !important; }
+    .event { border-top:1px solid #dfe5ed; padding:10px 0; }
+    .event b { color:var(--primary); margin-right:8px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>한국사2 퀴즈</h1>
+  <p class="sub">광복 이후부터 6월 민주 항쟁까지 · 1943–1987</p>
+  <div class="tabs">
+    <button class="tab active" data-view="quiz">연도 퀴즈</button>
+    <button class="tab" data-view="review">복습 타임라인</button>
+  </div>
+
+  <section id="quizView" class="card">
+    <div id="setup">
+      <p><strong>문제 수</strong></p>
+      <div class="row" id="counts">
+        <button class="primary" data-count="10">10문제</button>
+        <button data-count="20">20문제</button>
+        <button data-count="0">전체</button>
+      </div>
+      <p><strong>중요 사건만</strong></p>
+      <label><input id="starOnly" type="checkbox"> ★ 중요 사건만 출제</label>
+      <p><button class="primary" id="start">시작하기</button></p>
+    </div>
+    <div id="playing" class="hidden">
+      <div class="progress"><i id="bar"></i></div>
+      <p class="muted" id="number"></p>
+      <h2 id="question"></h2>
+      <div id="choices"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <p id="nextWrap" class="hidden"><button class="primary" id="next">다음 문제</button></p>
+    </div>
+    <div id="result" class="hidden">
+      <h2 id="score"></h2>
+      <p id="mistakes"></p>
+      <button class="primary" id="again">다시 풀기</button>
+    </div>
+  </section>
+
+  <section id="reviewView" class="card hidden">
+    <label><input id="mask" type="checkbox"> 연도 가리기</label>
+    <div id="timeline"></div>
+  </section>
+</main>
+<script>
+const events = [
+  [1943,"카이로 회담","미·영·중 정상이 한국의 독립을 약속",1],
+  [1945,"8·15 광복","일본의 항복으로 광복",1],
+  [1945,"모스크바 3국 외상 회의","임시 정부 수립과 신탁 통치 논의",1],
+  [1946,"제1차 미·소 공동 위원회","공동 위원회 결렬",1],
+  [1948,"제주 4·3 사건","단독 선거 반대와 진압 과정에서 대규모 희생",1],
+  [1948,"5·10 총선거","제헌 국회 의원 선출",1],
+  [1948,"대한민국 정부 수립","이승만 초대 대통령 취임",1],
+  [1949,"농지 개혁법 제정","유상 매수·유상 분배",0],
+  [1950,"6·25 전쟁","남침으로 전쟁 발발",1],
+  [1950,"인천 상륙 작전","유엔군이 서울을 회복",1],
+  [1952,"발췌 개헌","부산 정치 파동 속 대통령 직선제 도입",1],
+  [1953,"정전 협정 체결","판문점에서 정전 협정 체결",1],
+  [1954,"사사오입 개헌","초대 대통령의 중임 제한 철폐",1],
+  [1958,"진보당 사건","조봉암 등 진보당 간부 처벌",0],
+  [1960,"3·15 부정 선거","자유당 정권의 부정 선거",1],
+  [1960,"4·19 혁명","이승만 하야",1],
+  [1960,"제3차 개헌","내각 책임제와 양원제 도입",0],
+  [1961,"5·16 군사 정변","박정희가 정권 장악",1],
+  [1962,"제1차 경제 개발 5개년 계획","수출 주도형 공업화",1],
+  [1963,"박정희 대통령 취임","제3공화국 출범",0],
+  [1964,"6·3 시위","한·일 회담 반대 시위",0],
+  [1965,"한·일 협정 체결","한·일 국교 정상화",1],
+  [1969,"3선 개헌","대통령 연임 제한을 3기까지 확대",1],
+  [1972,"10월 유신","유신 헌법으로 권력 강화",1],
+  [1973,"김대중 납치 사건","야당 지도자가 일본에서 납치",0],
+  [1974,"긴급 조치 1호","유신 헌법 반대와 개정 주장을 금지",1],
+  [1976,"3·1 민주 구국 선언","유신 철폐 요구",1],
+  [1979,"YH 무역 사건","여성 노동자 농성 강제 진압",1],
+  [1979,"부·마 민주 항쟁","부산·마산에서 유신 반대 시위",1],
+  [1979,"10·26 사태","박정희 대통령 사망",1],
+  [1979,"12·12 사태","신군부가 군 지휘권 장악",1],
+  [1980,"5·17 비상계엄 전국 확대","계엄을 전국으로 확대",1],
+  [1980,"5·18 민주화 운동","광주에서 민주화 요구",1],
+  [1980,"제8차 개헌","제5공화국 헌법 채택",1],
+  [1981,"제5공화국 출범","전두환 취임",0],
+  [1985,"신한민주당 창당","제1 야당 신한민주당 출범",0],
+  [1985,"2·12 총선","신한민주당 돌풍",0],
+  [1987,"박종철 고문 치사 사건","고문 과정에서 박종철이 사망",1],
+  [1987,"4·13 호헌 조치","개헌 논의 중단 선언",1],
+  [1987,"이한열 최루탄 피격","시위 중 최루탄에 피격",0],
+  [1987,"6월 민주 항쟁","직선제 개헌 요구 시민 항쟁",1],
+  [1987,"6·29 민주화 선언","대통령 직선제 개헌 수용",1],
+  [1987,"제9차 개헌","대통령 5년 단임 직선제 헌법 확정",1]
+];
+
+let count=10, star=false, questions=[], index=0, score=0, wrong=[];
+const $=s=>document.querySelector(s);
+function shuffle(a){ return [...a].sort(()=>Math.random()-0.5); }
+function options(year){
+  let set=new Set([year]);
+  while(set.size<4){
+    let y=year+(Math.floor(Math.random()*13)-6);
+    if(y>=1943&&y<=1987) set.add(y);
+  }
+  return shuffle([...set]).sort((a,b)=>a-b);
+}
+function start(){
+  let pool=events.filter(e=>!star||e[3]);
+  questions=shuffle(pool).slice(0,count||pool.length);
+  index=0; score=0; wrong=[];
+  $("#setup").classList.add("hidden"); $("#result").classList.add("hidden"); $("#playing").classList.remove("hidden");
+  render();
+}
+function render(){
+  $("#feedback").className="feedback hidden";
+  $("#nextWrap").classList.add("hidden");
+  $("#bar").style.width=(index/questions.length*100)+"%";
+  $("#number").textContent=(index+1)+" / "+questions.length;
+  let e=questions[index];
+  $("#question").textContent=e[1]+"은(는) 몇 년인가요?";
+  let box=$("#choices"); box.innerHTML="";
+  options(e[0]).forEach(y=>{
+    let b=document.createElement("button");
+    b.className="choice"; b.textContent=y+"년";
+    b.onclick=()=>answer(b,y,e);
+    box.appendChild(b);
+  });
+}
+function answer(button,y,e){
+  let buttons=[...$("#choices").children];
+  if(buttons.some(b=>b.disabled)) return;
+  buttons.forEach(b=>b.disabled=true);
+  let ok=y===e[0];
+  if(ok){score++;button.classList.add("correct");}
+  else{wrong.push(e);button.classList.add("wrong");buttons.find(b=>b.textContent===e[0]+"년").classList.add("correct");}
+  let f=$("#feedback"); f.className="feedback "+(ok?"good":"bad");
+  f.innerHTML="<strong>"+(ok?"정답":"오답")+" · "+e[0]+"년</strong><br>"+e[2];
+  f.classList.remove("hidden");
+  $("#nextWrap").classList.remove("hidden");
+  $("#next").textContent=index+1===questions.length?"결과 보기":"다음 문제";
+  $("#next").focus();
+}
+$("#next").onclick=()=>{
+  if(index+1<questions.length){index++;render();}
+  else{
+    $("#playing").classList.add("hidden"); $("#result").classList.remove("hidden");
+    $("#score").textContent=score+" / "+questions.length+" ("+Math.round(score/questions.length*100)+"%)";
+    $("#mistakes").innerHTML=wrong.length?wrong.map(e=>"틀린 문제: "+e[0]+"년 · "+e[1]).join("<br>"):"모두 맞혔습니다.";
+  }
+};
+$("#start").onclick=start;
+$("#again").onclick=()=>{$("#result").classList.add("hidden");$("#setup").classList.remove("hidden");};
+$("#counts").onclick=e=>{
+  let b=e.target.closest("button"); if(!b)return;
+  count=+b.dataset.count;
+  [...$("#counts").children].forEach(x=>x.className=x===b?"primary":"");
+};
+$("#starOnly").onchange=e=>star=e.target.checked;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+  $("#quizView").classList.toggle("hidden",b.dataset.view!=="quiz");
+  $("#reviewView").classList.toggle("hidden",b.dataset.view!=="review");
+});
+$("#timeline").innerHTML=events.map(e=>"&lt;div class=\"event\" data-year=\""+e[0]+"\"&gt;&lt;b&gt;"+e[0]+"년&lt;/b&gt; "+e[1]+" &lt;span class=\"muted\"&gt;"+e[2]+"&lt;/span&gt;&lt;/div&gt;").join("");
+$("#mask").onchange=e=>document.querySelectorAll("[data-year]").forEach(el=>{
+  el.querySelector("b").textContent=e.target.checked?"????년":el.dataset.year+"년";
+});
+</script>
+</body>
+</html>
