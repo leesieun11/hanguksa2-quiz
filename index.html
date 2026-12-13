@@ -1,199 +1,1195 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>한국사2 퀴즈</title>
-  <style>
-    :root { --bg:#eef2f7; --card:#fff; --text:#172033; --muted:#64748b; --primary:#24558d; --good:#17734e; --bad:#b42318; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--text); }
-    main { max-width:720px; margin:auto; padding:24px 16px 48px; }
-    h1 { margin:0 0 6px; font-size:28px; }
-    .sub { color:var(--muted); margin:0 0 18px; }
-    .card { background:var(--card); border:1px solid #d9e0ea; border-radius:12px; padding:20px; box-shadow:0 4px 18px rgba(30,50,80,.04); }
-    .tabs { display:flex; gap:8px; margin-bottom:14px; }
-    button { font:inherit; }
-    .tab, .choice, .primary { border:1px solid #cbd5e1; background:#fff; color:var(--text); border-radius:8px; cursor:pointer; }
-    .tab { padding:9px 12px; }
-    .tab.active { background:var(--primary); border-color:var(--primary); color:#fff; }
-    .row { display:flex; flex-wrap:wrap; gap:8px; }
-    .row button { padding:8px 12px; }
-    .choice { width:100%; text-align:left; padding:12px 14px; margin-top:8px; }
-    .choice.correct { border-color:var(--good); background:#dff4ea; color:var(--good); }
-    .choice.wrong { border-color:var(--bad); background:#fdebea; color:var(--bad); }
-    .primary { border:0; background:var(--primary); color:#fff; padding:11px 16px; font-weight:700; }
-    .muted { color:var(--muted); }
-    .progress { height:7px; background:#dfe5ed; border-radius:99px; overflow:hidden; margin-bottom:16px; }
-    .progress i { display:block; height:100%; background:var(--primary); width:0; transition:.2s; }
-    .feedback { margin-top:14px; padding:12px 14px; border-radius:8px; line-height:1.55; }
-    .feedback.good { background:#dff4ea; color:var(--good); }
-    .feedback.bad { background:#fdebea; color:var(--bad); }
-    .hidden { display:none !important; }
-    .event { border-top:1px solid #dfe5ed; padding:10px 0; }
-    .event b { color:var(--primary); margin-right:8px; }
-  </style>
-</head>
-<body>
-<main>
-  <h1>한국사2 퀴즈</h1>
-  <p class="sub">광복 이후부터 6월 민주 항쟁까지 · 1943–1987</p>
-  <div class="tabs">
-    <button class="tab active" data-view="quiz">연도 퀴즈</button>
-    <button class="tab" data-view="review">복습 타임라인</button>
+
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>한국사2 퀴즈</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow column. Setup, quiz and result swap in place; a second tab holds the study timeline. */
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #5b6677;
+  --line: #d5dbe5;
+  --accent: #1d4e89;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3ecf7;
+  --good: #1e7b4f;
+  --good-soft: #def2e8;
+  --bad: #b3261e;
+  --bad-soft: #fbe3e1;
+  --font-body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-num: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #172033; --ink: #e8edf5; --muted: #9aa7ba; --line: #2a364c;
+    --accent: #7fb0ea; --accent-ink: #0f1520; --accent-soft: #1c2b44;
+    --good: #5cc48e; --good-soft: #15332a; --bad: #ff8a80; --bad-soft: #3a1f21;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #172033; --ink: #e8edf5; --muted: #9aa7ba; --line: #2a364c;
+  --accent: #7fb0ea; --accent-ink: #0f1520; --accent-soft: #1c2b44;
+  --good: #5cc48e; --good-soft: #15332a; --bad: #ff8a80; --bad-soft: #3a1f21;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+header h1 { margin: 0; font-size: 28px; line-height: 1.25; font-weight: 900; letter-spacing: -0.01em; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+header .span { font-family: var(--font-num); font-weight: 700; color: var(--accent); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab { background: none; border: 0; padding: 10px 14px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field > .label { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 12px; text-align: left; line-height: 1.35; min-width: 0;
+}
+.chip small { display: block; font-family: var(--font-num); color: var(--muted); font-size: 12px; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.chip[aria-pressed="true"] small { color: var(--accent); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; align-self: flex-start; }
+.seg button { background: var(--bg); border: 0; padding: 8px 16px; font-weight: 500; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.pool { font-size: 13px; color: var(--muted); }
+
+.btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 12px 18px; font-weight: 700; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.meter { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.meter .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.25s ease; }
+.era-tag { font-size: 12px; font-weight: 700; color: var(--accent); }
+.qname { margin: 0; font-size: 26px; line-height: 1.3; font-weight: 900; text-wrap: balance; }
+.qask { margin: 0; color: var(--muted); font-size: 14px; }
+
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 8px;
+  font-family: var(--font-num); font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums;
+  display: flex; align-items: baseline; justify-content: center; gap: 6px;
+}
+.opt small { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); }
+.opt:not(:disabled):hover { border-color: var(--accent); }
+.opt.good { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.opt.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.free { display: flex; gap: 10px; flex-wrap: wrap; }
+.free input {
+  flex: 1; min-width: 0; font-family: var(--font-num); font-size: 22px; font-weight: 700;
+  padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.err { color: var(--bad); font-size: 13px; margin: 0; min-height: 1.2em; }
+
+.fb { border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fb.good { background: var(--good-soft); }
+.fb.bad { background: var(--bad-soft); }
+.fb strong { font-size: 17px; }
+.fb.good strong { color: var(--good); }
+.fb.bad strong { color: var(--bad); }
+.fb p { margin: 0; font-size: 14px; }
+
+.score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.score .big { font-family: var(--font-num); font-size: 56px; line-height: 1; font-weight: 700; color: var(--accent); }
+.score .of { font-family: var(--font-num); font-size: 22px; color: var(--muted); }
+.score .pct { margin-left: auto; font-weight: 700; }
+.wlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.wlist li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.wlist .y { font-family: var(--font-num); font-weight: 700; min-width: 3.4em; color: var(--accent); }
+.wlist .m { font-size: 12px; color: var(--bad); margin-left: auto; white-space: nowrap; }
+
+.tl-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.tl-tools label { display: flex; align-items: center; gap: 8px; }
+.group h2 { margin: 0 0 4px; font-size: 16px; font-weight: 900; }
+.group h2 small { font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.tl .yr { background: none; border: 0; padding: 0; font-family: var(--font-num); font-weight: 700; font-size: 17px; min-width: 3.4em; text-align: left; color: var(--accent); cursor: default; }
+.tl.masked .yr { cursor: pointer; }
+.tl.masked .yr.hid { font-size: 0; background: var(--accent-soft); border-radius: 4px; padding: 0; width: 58px; min-width: 58px; flex: none; text-align: center; box-sizing: border-box; }
+.tl.masked .yr.hid::after { content: "????"; font-size: 15px; letter-spacing: 0.1em; color: var(--muted); }
+.tl.masked li.yhid .ym { color: transparent; background: var(--accent-soft); border-radius: 3px; user-select: none; }
+.tl .ev { min-width: 0; }
+.tl .ev b { font-weight: 700; }
+.tl .ev span { display: block; font-size: 13px; color: var(--muted); }
+.dt { font-style: normal; font-weight: 700; color: var(--accent); margin-right: 8px; white-space: nowrap; }
+
+.opts.col { grid-template-columns: 1fr; }
+.opt.date { font-size: 19px; }
+.stopbox { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+.stopbox p { margin: 0; font-weight: 700; }
+.qask.qbig { color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1.5; text-wrap: pretty; }
+#seq-body { display: flex; flex-direction: column; gap: 14px; }
+.bogi { list-style: none; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.bogi b { font-family: var(--font-num); color: var(--accent); margin-right: 8px; }
+.tlbar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
+.tlbar .anc { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tlbar .anc small { font-family: var(--font-num); color: var(--muted); }
+.tlbar .ga { display: flex; align-items: center; padding: 0 4px; font-weight: 900; font-size: 20px; color: var(--accent); }
+.exl { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.exl li { display: flex; flex-direction: column; gap: 1px; }
+.exl .xd { color: var(--muted); font-size: 13px; }
+.exl .tg { font-style: normal; font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+.exl .tg.in { background: var(--accent-soft); color: var(--accent); }
+.exl .tg.out { background: var(--line); color: var(--muted); }
+.exl b { font-family: var(--font-num); margin-right: 4px; }
+.opt.txt { font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.5; text-align: left; justify-content: flex-start; align-items: flex-start; padding: 12px 14px; gap: 12px; }
+.opt.txt .k { font-family: var(--font-num); font-weight: 700; color: var(--muted); min-width: 1.1em; }
+.opt.txt .t { min-width: 0; }
+.opt.good .k, .opt.bad .k { color: inherit; }
+.gq { margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700; text-wrap: pretty; }
+.gtag { display: flex; flex-wrap: wrap; gap: 6px; }
+.gtag span { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+.gwl { list-style: none; margin: 0; padding: 0; }
+.gwl li { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.gwl .q { font-weight: 700; }
+.gwl .a { color: var(--good); }
+.gwl .m { color: var(--bad); }
+
+.stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.gvg { display: flex; flex-direction: column; gap: 12px; }
+.gvg + .gvg { border-top: 2px solid var(--line); padding-top: 24px; }
+.gvh { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; }
+.gvh small { display: block; margin-top: 2px; font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--muted); }
+.gsum { margin: 0; font-size: 14px; color: var(--muted); }
+.gsec { margin: 8px 0 2px; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.gl { list-style: none; margin: 0; padding: 0; }
+.gr { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gr b { font-weight: 700; }
+.gr .cov { font-size: 14px; color: var(--muted); border-radius: 4px; }
+.gv-masked .cov { cursor: pointer; }
+.cov.hid { color: transparent; background: var(--accent-soft); user-select: none; }
+
+[hidden] { display: none !important; }
+@media (max-width: 420px) {
+  header h1 { font-size: 24px; }
+  .qname { font-size: 22px; }
+  .panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .meter .bar i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>한국사2 퀴즈</h1>
+    <p>고등학교 한국사2 · <span class="span">1943</span> 카이로 회담부터 <span class="span">1987</span> 6월 민주 항쟁까지 · 연도 <span id="total-count"></span>문항 · 정부별 <span id="gov-count"></span>문항</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-quiz" aria-selected="true" aria-controls="view-quiz">연도 퀴즈</button>
+    <button class="tab" role="tab" id="tab-gov" aria-selected="false" aria-controls="view-gov">정부별 퀴즈</button>
+    <button class="tab" role="tab" id="tab-tl" aria-selected="false" aria-controls="view-tl">복습</button>
   </div>
 
-  <section id="quizView" class="card">
-    <div id="setup">
-      <p><strong>문제 수</strong></p>
-      <div class="row" id="counts">
-        <button class="primary" data-count="10">10문제</button>
-        <button data-count="20">20문제</button>
-        <button data-count="0">전체</button>
+  <main id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <section id="setup" class="panel">
+      <div class="field">
+        <span class="label">범위</span>
+        <div class="chips" id="era-chips"></div>
+        <span class="pool" id="pool-info"></span>
       </div>
-      <p><strong>중요 사건만</strong></p>
-      <label><input id="starOnly" type="checkbox"> ★ 중요 사건만 출제</label>
-      <p><button class="primary" id="start">시작하기</button></p>
+      <div class="field">
+        <span class="label">출제 사건</span>
+        <div class="seg" id="star-seg">
+          <button type="button" data-v="0" aria-pressed="true">전체 사건</button>
+          <button type="button" data-v="1" aria-pressed="false">★ 중요 사건만</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">문제 수</span>
+        <div class="seg" id="count-seg">
+          <button type="button" data-v="10" aria-pressed="true">10문제</button>
+          <button type="button" data-v="20" aria-pressed="false">20문제</button>
+          <button type="button" data-v="0" aria-pressed="false">전체</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">묻는 내용</span>
+        <div class="seg" id="ask-seg">
+          <button type="button" data-v="year" aria-pressed="true">연도</button>
+          <button type="button" data-v="date" aria-pressed="false">연·월·일</button>
+          <button type="button" data-v="seq" aria-pressed="false">순서·시기</button>
+        </div>
+        <span class="pool" id="ask-note" hidden>연·월·일은 객관식으로 풉니다.</span>
+      </div>
+      <div class="field" id="mode-field">
+        <span class="label">답하는 방식</span>
+        <div class="seg" id="mode-seg">
+          <button type="button" data-v="mc" aria-pressed="true">객관식</button>
+          <button type="button" data-v="free" aria-pressed="false">직접 입력</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="start-btn" type="button">시작하기</button>
+        <button class="btn ghost" id="wrong-btn" type="button" hidden>오답 노트 풀기 (<span id="wrong-n">0</span>)</button>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel" hidden>
+      <div class="meter"><span class="num" id="qnum"></span><span class="bar"><i id="qbar"></i></span><span class="era-tag" id="qera"></span></div>
+      <div>
+        <p class="qask" id="qask">이 사건이 일어난 해는?</p>
+        <h2 class="qname" id="qname"></h2>
+      </div>
+      <div id="seq-body" hidden></div>
+      <div class="opts" id="opts"></div>
+      <form class="free" id="free" hidden>
+        <input id="free-in" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 1948" aria-label="연도 입력">
+        <button class="btn" type="submit">확인</button>
+      </form>
+      <p class="err" id="err" aria-live="polite"></p>
+      <div id="fb" class="fb" hidden aria-live="polite"></div>
+      <div class="row"><button class="btn" id="next-btn" type="button" hidden>다음 문제</button><button class="btn ghost" id="stop-btn" type="button">그만하기</button></div>
+      <div class="stopbox" id="stop-box" hidden>
+        <p>퀴즈를 그만할까요?</p>
+        <div class="row">
+          <button class="btn" id="stop-result" type="button">지금까지 결과 보기</button>
+          <button class="btn ghost" id="stop-home" type="button">처음으로</button>
+          <button class="btn ghost" id="stop-cont" type="button">계속 풀기</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="panel" hidden>
+      <div class="score"><span class="big" id="r-score"></span><span class="of" id="r-of"></span><span class="pct" id="r-pct"></span></div>
+      <p class="pool" id="r-note" hidden></p>
+      <div id="r-wrong-wrap">
+        <div class="field"><span class="label">틀린 문제</span></div>
+        <ul class="wlist" id="r-wrong"></ul>
+      </div>
+      <p id="r-perfect" hidden>모두 맞혔습니다.</p>
+      <div class="row">
+        <button class="btn" id="again-wrong" type="button">틀린 문제만 다시</button>
+        <button class="btn ghost" id="again-all" type="button">처음으로</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="view-tl" role="tabpanel" aria-labelledby="tab-tl" hidden class="panel">
+    <div class="seg" id="rv-seg">
+      <button type="button" data-v="year" aria-pressed="true">연도순</button>
+      <button type="button" data-v="gov" aria-pressed="false">정부별</button>
     </div>
-    <div id="playing" class="hidden">
-      <div class="progress"><i id="bar"></i></div>
-      <p class="muted" id="number"></p>
-      <h2 id="question"></h2>
-      <div id="choices"></div>
-      <div id="feedback" class="feedback hidden"></div>
-      <p id="nextWrap" class="hidden"><button class="primary" id="next">다음 문제</button></p>
+    <div id="rv-year" class="stack">
+    <div class="tl-tools">
+      <label><input type="checkbox" id="mask-toggle"> 연도 가리기</label>
+      <label><input type="checkbox" id="star-only"> ★ 중요 사건만</label>
+      <span class="pool" id="mask-help" hidden>가려진 연도를 누르면 보입니다.</span>
     </div>
-    <div id="result" class="hidden">
-      <h2 id="score"></h2>
-      <p id="mistakes"></p>
-      <button class="primary" id="again">다시 풀기</button>
+    <div id="tl-groups" style="display:flex;flex-direction:column;gap:24px"></div>
+    </div>
+    <div id="rv-gov" class="stack" hidden>
+      <div class="tl-tools">
+        <label><input type="checkbox" id="gv-mask"> 내용 가리기</label>
+        <span class="pool" id="gv-help" hidden>가려진 내용을 누르면 보입니다.</span>
+      </div>
+      <div id="gv-groups"></div>
     </div>
   </section>
 
-  <section id="reviewView" class="card hidden">
-    <label><input id="mask" type="checkbox"> 연도 가리기</label>
-    <div id="timeline"></div>
+  <section id="view-gov" role="tabpanel" aria-labelledby="tab-gov" hidden>
+    <div id="g-setup" class="panel">
+      <div class="field">
+        <span class="label">정부</span>
+        <div class="chips" id="g-gov-chips"></div>
+      </div>
+      <div class="field">
+        <span class="label">유형</span>
+        <div class="chips" id="g-type-chips"></div>
+        <span class="pool" id="g-pool"></span>
+      </div>
+      <div class="field">
+        <span class="label">문제 수</span>
+        <div class="seg" id="g-count-seg">
+          <button type="button" data-v="10" aria-pressed="true">10문제</button>
+          <button type="button" data-v="20" aria-pressed="false">20문제</button>
+          <button type="button" data-v="0" aria-pressed="false">전체</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="g-start" type="button">시작하기</button>
+        <button class="btn ghost" id="g-wrong-btn" type="button" hidden>오답 노트 풀기 (<span id="g-wrong-n">0</span>)</button>
+      </div>
+    </div>
+
+    <div id="g-quiz" class="panel" hidden>
+      <div class="meter"><span class="num" id="g-qnum"></span><span class="bar"><i id="g-qbar"></i></span></div>
+      <div class="gtag" id="g-tags"></div>
+      <h2 class="gq" id="g-qtext"></h2>
+      <div class="opts col" id="g-opts"></div>
+      <div id="g-fb" class="fb" hidden aria-live="polite"></div>
+      <div class="row"><button class="btn" id="g-next" type="button" hidden>다음 문제</button><button class="btn ghost" id="g-stop-btn" type="button">그만하기</button></div>
+      <div class="stopbox" id="g-stop-box" hidden>
+        <p>퀴즈를 그만할까요?</p>
+        <div class="row">
+          <button class="btn" id="g-stop-result" type="button">지금까지 결과 보기</button>
+          <button class="btn ghost" id="g-stop-home" type="button">처음으로</button>
+          <button class="btn ghost" id="g-stop-cont" type="button">계속 풀기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="g-result" class="panel" hidden>
+      <div class="score"><span class="big" id="g-r-score"></span><span class="of" id="g-r-of"></span><span class="pct" id="g-r-pct"></span></div>
+      <p class="pool" id="g-r-note" hidden></p>
+      <div id="g-r-wrong-wrap">
+        <div class="field"><span class="label">틀린 문제</span></div>
+        <ul class="gwl" id="g-r-wrong"></ul>
+      </div>
+      <p id="g-r-perfect" hidden>모두 맞혔습니다.</p>
+      <div class="row">
+        <button class="btn" id="g-again-wrong" type="button">틀린 문제만 다시</button>
+        <button class="btn ghost" id="g-again-all" type="button">처음으로</button>
+      </div>
+    </div>
   </section>
-</main>
+</div>
+
 <script>
-const events = [
-  [1943,"카이로 회담","미·영·중 정상이 한국의 독립을 약속",1],
-  [1945,"8·15 광복","일본의 항복으로 광복",1],
-  [1945,"모스크바 3국 외상 회의","임시 정부 수립과 신탁 통치 논의",1],
-  [1946,"제1차 미·소 공동 위원회","공동 위원회 결렬",1],
-  [1948,"제주 4·3 사건","단독 선거 반대와 진압 과정에서 대규모 희생",1],
-  [1948,"5·10 총선거","제헌 국회 의원 선출",1],
-  [1948,"대한민국 정부 수립","이승만 초대 대통령 취임",1],
-  [1949,"농지 개혁법 제정","유상 매수·유상 분배",0],
-  [1950,"6·25 전쟁","남침으로 전쟁 발발",1],
-  [1950,"인천 상륙 작전","유엔군이 서울을 회복",1],
-  [1952,"발췌 개헌","부산 정치 파동 속 대통령 직선제 도입",1],
-  [1953,"정전 협정 체결","판문점에서 정전 협정 체결",1],
-  [1954,"사사오입 개헌","초대 대통령의 중임 제한 철폐",1],
-  [1958,"진보당 사건","조봉암 등 진보당 간부 처벌",0],
-  [1960,"3·15 부정 선거","자유당 정권의 부정 선거",1],
-  [1960,"4·19 혁명","이승만 하야",1],
-  [1960,"제3차 개헌","내각 책임제와 양원제 도입",0],
-  [1961,"5·16 군사 정변","박정희가 정권 장악",1],
-  [1962,"제1차 경제 개발 5개년 계획","수출 주도형 공업화",1],
-  [1963,"박정희 대통령 취임","제3공화국 출범",0],
-  [1964,"6·3 시위","한·일 회담 반대 시위",0],
-  [1965,"한·일 협정 체결","한·일 국교 정상화",1],
-  [1969,"3선 개헌","대통령 연임 제한을 3기까지 확대",1],
-  [1972,"10월 유신","유신 헌법으로 권력 강화",1],
-  [1973,"김대중 납치 사건","야당 지도자가 일본에서 납치",0],
-  [1974,"긴급 조치 1호","유신 헌법 반대와 개정 주장을 금지",1],
-  [1976,"3·1 민주 구국 선언","유신 철폐 요구",1],
-  [1979,"YH 무역 사건","여성 노동자 농성 강제 진압",1],
-  [1979,"부·마 민주 항쟁","부산·마산에서 유신 반대 시위",1],
-  [1979,"10·26 사태","박정희 대통령 사망",1],
-  [1979,"12·12 사태","신군부가 군 지휘권 장악",1],
-  [1980,"5·17 비상계엄 전국 확대","계엄을 전국으로 확대",1],
-  [1980,"5·18 민주화 운동","광주에서 민주화 요구",1],
-  [1980,"제8차 개헌","제5공화국 헌법 채택",1],
-  [1981,"제5공화국 출범","전두환 취임",0],
-  [1985,"신한민주당 창당","제1 야당 신한민주당 출범",0],
-  [1985,"2·12 총선","신한민주당 돌풍",0],
-  [1987,"박종철 고문 치사 사건","고문 과정에서 박종철이 사망",1],
-  [1987,"4·13 호헌 조치","개헌 논의 중단 선언",1],
-  [1987,"이한열 최루탄 피격","시위 중 최루탄에 피격",0],
-  [1987,"6월 민주 항쟁","직선제 개헌 요구 시민 항쟁",1],
-  [1987,"6·29 민주화 선언","대통령 직선제 개헌 수용",1],
-  [1987,"제9차 개헌","대통령 5년 단임 직선제 헌법 확정",1]
+/* [연도, 사건, 한 줄 해설, 단원 번호] */
+const GROUPS = [
+  { label: "광복과 대한민국 정부 수립", range: "1943–1948" },
+  { label: "6·25 전쟁과 이승만 정부", range: "1949–1958" },
+  { label: "4·19 혁명과 박정희 정부", range: "1960–1971" },
+  { label: "유신 체제와 민주화 운동", range: "1972–1979" },
+  { label: "신군부와 6월 민주 항쟁", range: "1979–1987" }
 ];
+const RAW = [
+  [1943, "카이로 회담", "미·영·중 정상이 적당한 시기에 한국을 독립시키기로 약속했습니다.", 0, 1, "11월 22일~26일"],
+  [1945, "얄타 회담", "미·영·소 정상이 전후 처리 문제를 논의했고, 소련의 대일전 참전이 합의되었습니다.", 0, 0, "2월 4일~11일"],
+  [1945, "포츠담 선언", "미·영·중이 일본에 무조건 항복을 요구하며 카이로 선언의 이행을 재확인했습니다.", 0, 0, "7월 26일"],
+  [1945, "8·15 광복", "일본의 항복으로 광복을 맞았습니다.", 0, 1, "8월 15일"],
+  [1945, "조선 건국 준비 위원회 결성", "여운형 중심으로 치안과 행정을 맡아 건국을 준비했습니다.", 0, 0, "8월 15일"],
+  [1945, "미군정 시작", "맥아더 포고령 제1호에 따라 38도선 이남에서 미군이 직접 통치를 시작했습니다.", 0, 0, "9월 9일"],
+  [1945, "이승만 귀국", "미국에서 돌아와 독립 촉성 중앙 협의회 등 지지 세력을 모았습니다.", 0, 0, "10월 16일"],
+  [1945, "모스크바 3국 외상 회의", "임시 정부 수립과 최대 5년간의 신탁 통치를 결정했습니다.", 0, 1, "12월 16일~26일"],
+  [1946, "제1차 미·소 공동 위원회", "협의 대상 단체 문제로 의견이 갈려 결렬되었습니다.", 0, 1, "3월 20일 개막"],
+  [1946, "정읍 발언", "이승만이 남쪽만의 정부 수립을 주장했습니다.", 0, 0, "6월 3일"],
+  [1946, "좌우 합작 위원회 결성", "김규식·여운형 등 중도 세력이 통일 정부를 세우려 했습니다.", 0, 1, "7월 25일"],
+  [1947, "제2차 미·소 공동 위원회", "다시 열렸으나 결렬되어 한국 문제가 유엔으로 넘어갔습니다.", 0, 0, "5월 21일 개막"],
+  [1947, "한국 문제 유엔 이관", "제2차 미·소 공위가 결렬되자 미국이 한국 문제를 유엔 총회에 넘겼습니다.", 0, 0, "9월 17일"],
+  [1947, "유엔 총회 남북한 총선거 결의", "인구 비례에 따른 남북한 총선거 실시를 결정했습니다.", 0, 0, "11월 14일"],
+  [1948, "유엔 한국 임시 위원단 입국", "선거 감시를 위해 서울에 도착했으나 소련이 38도선 이북 방문을 거부했습니다.", 0, 0, "1월 8일"],
+  [1948, "제주 4·3 사건", "단독 선거 반대 등을 계기로 제주에서 무장 봉기가 일어났습니다.", 0, 1, "4월 3일"],
+  [1948, "남북 협상", "김구·김규식 등이 평양을 방문해 통일 정부 수립을 논의했으나 성과를 거두지 못했습니다.", 0, 0, "4월 19일~30일"],
+  [1948, "5·10 총선거", "보통·평등·직접·비밀 원칙으로 제헌 국회 의원을 뽑았습니다.", 0, 1, "5월 10일"],
+  [1948, "제헌 헌법 공포", "7월 17일 공포. 국회가 대통령을 간접 선출하는 체제였습니다.", 0, 0, "7월 17일"],
+  [1948, "대한민국 정부 수립 선포", "8월 15일 이승만이 초대 대통령에 취임했습니다.", 0, 1, "8월 15일"],
+  [1948, "반민족 행위 처벌법 제정", "친일 반민족 행위자를 처벌하기 위한 법입니다.", 0, 0, "9월 22일 공포"],
+  [1948, "여수·순천 10·19 사건", "제주 출동 명령을 거부한 군인들의 반란으로 시작됐습니다.", 0, 0, "10월 19일"],
+  [1948, "반민족 행위 특별 조사 위원회 구성", "국회 직속으로 설치되어 친일파 조사·체포에 나섰습니다.", 0, 0, "10월 22일"],
+  [1948, "국가보안법 제정", "12월에 제정되었습니다.", 0, 0, "12월 1일"],
 
-let count=10, star=false, questions=[], index=0, score=0, wrong=[];
-const $=s=>document.querySelector(s);
-function shuffle(a){ return [...a].sort(()=>Math.random()-0.5); }
-function options(year){
-  let set=new Set([year]);
-  while(set.size<4){
-    let y=year+(Math.floor(Math.random()*13)-6);
-    if(y>=1943&&y<=1987) set.add(y);
-  }
-  return shuffle([...set]).sort((a,b)=>a-b);
-}
-function start(){
-  let pool=events.filter(e=>!star||e[3]);
-  questions=shuffle(pool).slice(0,count||pool.length);
-  index=0; score=0; wrong=[];
-  $("#setup").classList.add("hidden"); $("#result").classList.add("hidden"); $("#playing").classList.remove("hidden");
-  render();
-}
-function render(){
-  $("#feedback").className="feedback hidden";
-  $("#nextWrap").classList.add("hidden");
-  $("#bar").style.width=(index/questions.length*100)+"%";
-  $("#number").textContent=(index+1)+" / "+questions.length;
-  let e=questions[index];
-  $("#question").textContent=e[1]+"은(는) 몇 년인가요?";
-  let box=$("#choices"); box.innerHTML="";
-  options(e[0]).forEach(y=>{
-    let b=document.createElement("button");
-    b.className="choice"; b.textContent=y+"년";
-    b.onclick=()=>answer(b,y,e);
-    box.appendChild(b);
-  });
-}
-function answer(button,y,e){
-  let buttons=[...$("#choices").children];
-  if(buttons.some(b=>b.disabled)) return;
-  buttons.forEach(b=>b.disabled=true);
-  let ok=y===e[0];
-  if(ok){score++;button.classList.add("correct");}
-  else{wrong.push(e);button.classList.add("wrong");buttons.find(b=>b.textContent===e[0]+"년").classList.add("correct");}
-  let f=$("#feedback"); f.className="feedback "+(ok?"good":"bad");
-  f.innerHTML="<strong>"+(ok?"정답":"오답")+" · "+e[0]+"년</strong><br>"+e[2];
-  f.classList.remove("hidden");
-  $("#nextWrap").classList.remove("hidden");
-  $("#next").textContent=index+1===questions.length?"결과 보기":"다음 문제";
-  $("#next").focus();
-}
-$("#next").onclick=()=>{
-  if(index+1<questions.length){index++;render();}
-  else{
-    $("#playing").classList.add("hidden"); $("#result").classList.remove("hidden");
-    $("#score").textContent=score+" / "+questions.length+" ("+Math.round(score/questions.length*100)+"%)";
-    $("#mistakes").innerHTML=wrong.length?wrong.map(e=>"틀린 문제: "+e[0]+"년 · "+e[1]).join("<br>"):"모두 맞혔습니다.";
-  }
-};
-$("#start").onclick=start;
-$("#again").onclick=()=>{$("#result").classList.add("hidden");$("#setup").classList.remove("hidden");};
-$("#counts").onclick=e=>{
-  let b=e.target.closest("button"); if(!b)return;
-  count=+b.dataset.count;
-  [...$("#counts").children].forEach(x=>x.className=x===b?"primary":"");
-};
-$("#starOnly").onchange=e=>star=e.target.checked;
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
-  $("#quizView").classList.toggle("hidden",b.dataset.view!=="quiz");
-  $("#reviewView").classList.toggle("hidden",b.dataset.view!=="review");
-});
-$("#timeline").innerHTML=events.map(e=>"&lt;div class=\"event\" data-year=\""+e[0]+"\"&gt;&lt;b&gt;"+e[0]+"년&lt;/b&gt; "+e[1]+" &lt;span class=\"muted\"&gt;"+e[2]+"&lt;/span&gt;&lt;/div&gt;").join("");
-$("#mask").onchange=e=>document.querySelectorAll("[data-year]").forEach(el=>{
-  el.querySelector("b").textContent=e.target.checked?"????년":el.dataset.year+"년";
-});
+  [1949, "농지 개혁법 제정", "유상 매수·유상 분배 방식이었고 1950년에 시행되었습니다.", 1, 0, "6월 21일 공포"],
+  [1950, "애치슨 선언", "미국의 극동 방위선(애치슨 라인)에서 한반도가 제외되었다고 해석되었습니다.", 1, 0, "1월 12일"],
+  [1950, "6·25 전쟁 발발", "6월 25일에 전쟁이 시작되었습니다.", 1, 1, "6월 25일"],
+  [1950, "인천 상륙 작전", "9월에 유엔군이 인천에 상륙해 서울을 되찾았습니다.", 1, 1, "9월 15일"],
+  [1951, "거창 양민 학살 사건", "국군에 의해 민간인이 희생된 사건입니다.", 1, 0, "2월 9일~11일"],
+  [1952, "발췌 개헌", "부산 정치 파동 속에서 대통령 직선제로 고쳤습니다.", 1, 1, "7월 4일 국회 통과"],
+  [1953, "반공 포로 석방", "이승만 정부가 정전에 반대하며 반공 포로를 석방했습니다.", 1, 0, "6월 18일"],
+  [1953, "정전 협정 체결", "7월 27일 판문점에서 체결되었습니다.", 1, 1, "7월 27일"],
+  [1953, "한·미 상호 방위 조약 체결", "휴전 이후 안보를 위해 맺었고 이듬해 발효되었습니다.", 1, 0, "10월 1일 조인"],
+  [1954, "사사오입 개헌", "초대 대통령에 한해 중임 제한을 없앴습니다.", 1, 1, "11월 27일 표결, 29일 가결 선포"],
+  [1958, "진보당 사건", "조봉암 등 진보당 간부가 구속되었습니다.", 1, 0, "1월 12일 간부 검거"],
+
+  [1960, "2·28 민주 운동", "대구 지역 고등학생들이 정부의 일요일 등교 지시에 항의했습니다.", 2, 0, "2월 28일"],
+  [1960, "3·15 부정 선거", "자유당 정권이 정·부통령 선거에서 부정을 저질렀습니다.", 2, 1, "3월 15일"],
+  [1960, "김주열 시신 발견", "3·15 부정 선거 시위 중 실종된 학생의 시신이 마산 앞바다에서 발견되어 시위가 확산되었습니다.", 2, 0, "4월 11일"],
+  [1960, "4·19 혁명", "부정 선거에 맞선 시민 혁명으로 이승만이 물러났습니다.", 2, 1, "4월 19일"],
+  [1960, "제3차 개헌", "양원제 국회와 내각 책임제를 도입했습니다.", 2, 0, "6월 15일"],
+  [1960, "장면 내각 출범", "의원 내각제를 바탕으로 제2공화국이 출범했습니다.", 2, 0, "8월 19일 국무총리 선출"],
+  [1960, "제4차 개헌", "3·15 부정 선거 관련자와 반민주 행위자를 처벌하는 소급 입법의 근거를 마련했습니다.", 2, 0, "11월 29일"],
+  [1961, "5·16 군사 정변", "박정희 중심의 군인들이 정권을 장악했습니다.", 2, 1, "5월 16일"],
+  [1962, "제1차 경제 개발 5개년 계획 시작", "수출 주도형 공업화가 시작되었습니다.", 2, 0, "1월 5일 공표"],
+  [1962, "제5차 개헌", "대통령 직선제와 단원제 국회를 담은 제3공화국 헌법입니다.", 2, 0, "12월 17일 국민 투표"],
+  [1963, "박정희 대통령 취임", "제3공화국이 출범했습니다.", 2, 0, "12월 17일"],
+  [1964, "6·3 시위", "한·일 회담에 반대하는 시위가 확산되었습니다.", 2, 0, "6월 3일"],
+  [1965, "한·일 협정 체결", "한·일 국교가 정상화되었습니다.", 2, 1, "6월 22일"],
+  [1966, "브라운 각서", "베트남 파병의 대가로 미국이 국군 현대화와 경제 지원을 약속했습니다.", 2, 0, "3월 7일"],
+  [1969, "3선 개헌", "대통령 연임 제한을 3기까지로 늘렸습니다.", 2, 1, "10월 17일 국민 투표"],
+
+  [1972, "10월 유신", "유신 헌법으로 대통령 권한이 크게 강화되었습니다.", 3, 1, "10월 17일 선포"],
+  [1973, "김대중 납치 사건", "일본에서 야당 지도자가 납치되었습니다.", 3, 0, "8월 8일"],
+  [1974, "긴급 조치 1호", "유신 헌법 반대와 개정 주장을 금지했습니다.", 3, 0, "1월 8일"],
+  [1976, "3·1 민주 구국 선언", "재야 인사들이 유신 철폐를 요구했습니다.", 3, 1, "3월 1일"],
+  [1979, "YH 무역 사건", "여성 노동자들의 농성이 강제 진압되었습니다.", 3, 1, "8월 9일~11일"],
+  [1979, "부·마 민주 항쟁", "부산과 마산에서 유신 반대 시위가 일어났습니다.", 3, 1, "10월 16일~20일"],
+  [1979, "10·26 사태", "박정희 대통령이 사망해 유신 체제가 막을 내렸습니다.", 3, 1, "10월 26일"],
+
+  [1979, "12·12 사태", "전두환 등 신군부가 군 지휘권을 장악했습니다.", 4, 1, "12월 12일"],
+  [1980, "5·17 비상계엄 전국 확대", "신군부가 비상계엄을 전국으로 넓혔습니다.", 4, 1, "5월 17일"],
+  [1980, "5·18 민주화 운동", "광주에서 계엄 철폐와 민주화를 요구했습니다.", 4, 1, "5월 18일~27일"],
+  [1980, "국가 보위 비상 대책 위원회 설치", "신군부가 정권 장악을 위해 설치했고 전두환이 상임 위원장을 맡았습니다.", 4, 0, "5월 31일"],
+  [1980, "제8차 개헌", "대통령 7년 단임제를 담은 제5공화국 헌법입니다.", 4, 0, "10월 22일 국민 투표, 27일 공포"],
+  [1981, "제5공화국 출범", "전두환이 제12대 대통령에 취임했습니다.", 4, 0, "3월 3일 취임"],
+  [1985, "신한민주당 창당", "김영삼·김대중 등이 참여한 야당으로 2·12 총선에서 제1 야당이 되었습니다.", 4, 0, "1월 18일"],
+  [1985, "2·12 총선", "신한민주당이 돌풍을 일으켰습니다.", 4, 0, "2월 12일"],
+  [1987, "박종철 고문 치사 사건", "1월에 서울대생 박종철이 경찰 조사 중 숨졌습니다.", 4, 1, "1월 14일"],
+  [1987, "4·13 호헌 조치", "전두환 정부가 개헌 논의 중단을 발표했습니다.", 4, 1, "4월 13일"],
+  [1987, "민주 헌법 쟁취 국민 운동 본부 결성", "호헌 철폐와 독재 타도를 내걸고 재야·야당이 결집했습니다.", 4, 0, "5월 27일"],
+  [1987, "이한열 최루탄 피격", "연세대생 이한열이 시위 중 최루탄에 맞아 6월 항쟁이 확산되었습니다.", 4, 0, "6월 9일"],
+  [1987, "6월 민주 항쟁", "직선제 개헌을 요구한 전국적 시민 항쟁입니다.", 4, 1, "6월 10일~29일"],
+  [1987, "6·29 민주화 선언", "대통령 직선제 개헌을 받아들였습니다.", 4, 1, "6월 29일"],
+  [1987, "제9차 개헌", "10월 국민 투표로 대통령 5년 단임 직선제를 담은 현행 헌법이 확정되었습니다.", 4, 1, "10월 27일 국민 투표"]
+];
+const EV = RAW.map(([y, n, d, g, s, dt]) => ({ y, n, d, g, s: !!s, dt: dt || "" }));
+const Y_MIN = 1943, Y_MAX = 1987;
+
+/* 정부별 정리: 복습 화면과 정부별 퀴즈가 같은 데이터를 씁니다 */
+const GS = [
+    { label: "이승만 정부", sub: "제1공화국 · 1948–1960",
+      sum: "대통령 중심제로 출범해 반공 체제를 굳혔고, 장기 집권을 위해 두 번 개헌했습니다. 3·15 부정 선거로 4·19 혁명을 불렀습니다.",
+      amend: [
+        ["제헌 헌법 (1948)", "대통령 중심제, 국회에서 대통령 간접 선출(임기 4년, 1회 중임), 단원제 국회"],
+        ["제1차 발췌 개헌 (1952)", "대통령 직선제와 국회 양원제, 부산 정치 파동 속에서 기립 표결로 통과"],
+        ["제2차 사사오입 개헌 (1954)", "초대 대통령에 한해 중임 제한 철폐, 정족수 135.33…명을 반올림해 135표로 가결 선포"]
+      ],
+      policy: [
+        ["반민족 행위 처벌법 (1948)", "친일파 처벌을 위해 제정, 반민특위 구성, 1949년 특별 경찰대 해산 사건 등으로 활동 위축"],
+        ["국가보안법 (1948)", "여수·순천 10·19 사건 뒤 12월에 제정"],
+        ["농지 개혁 (1949 제정, 1950 시행)", "유상 매수·유상 분배, 가구당 3정보 상한"],
+        ["원조 경제와 삼백 산업", "미국 원조 물자(밀·설탕·면화)를 가공하는 제분·제당·면방직 중심, 농산물 원조는 농업에 부담"],
+        ["한·미 상호 방위 조약 (1953)", "휴전 이후 안보 보장, 미군 주둔의 근거(1954년 발효)"]
+      ],
+      event: [
+        ["제주 4·3 사건 (1948~)", "단독 선거 반대 등을 계기로 제주에서 무장 봉기, 정부 수립 뒤에도 진압이 이어짐"],
+        ["여수·순천 10·19 사건 (1948)", "제주 출동 명령을 거부한 군인들의 반란으로 시작"],
+        ["6·25 전쟁 (1950~1953)", "1950년 6월 25일 발발, 9월 인천 상륙 작전, 1953년 7월 정전 협정"],
+        ["거창 양민 학살 사건 (1951)", "국군에 의해 민간인이 희생됨"],
+        ["부산 정치 파동 (1952)", "임시 수도 부산에 계엄령 선포, 국회 의원 연행, 발췌 개헌으로 이어짐"],
+        ["2·4 보안법 파동 (1958)", "자유당이 야당 의원을 끌어내고 국가보안법 개정안 통과"],
+        ["진보당 사건 (1958)", "조봉암 구속, 1959년 사형 집행(2011년 재심에서 무죄)"],
+        ["3·15 부정 선거와 4·19 혁명 (1960)", "마산 김주열 학생의 시신 발견으로 시위 확산, 4월 26일 이승만 하야"]
+      ] },
+    { label: "장면 내각", sub: "제2공화국 · 1960–1961",
+      sum: "4·19 혁명 뒤 의원 내각제로 출범했습니다. 경제 개발을 준비했지만 정치 혼란 속에 5·16으로 약 9개월 만에 무너졌습니다.",
+      amend: [
+        ["제3차 개헌 (1960.6)", "의원 내각제와 국회 양원제(민의원·참의원), 대통령은 국회에서 선출하는 상징적 국가 원수"],
+        ["제4차 개헌 (1960.11)", "3·15 부정 선거 관련자와 부정 축재자를 처벌할 소급 입법 근거 마련, 특별 재판소·특별 검찰부 설치"]
+      ],
+      policy: [
+        ["경제 제일주의", "국토 건설 사업을 벌이고 경제 개발 5개년 계획안 마련(5·16으로 실행되지 못함)"],
+        ["지방 자치제 확대", "1960년 12월 시·도지사 등 지방 자치 단체장을 주민이 직접 선출"]
+      ],
+      event: [
+        ["윤보선 대통령·장면 국무총리 (1960.8)", "국회에서 윤보선이 대통령, 장면이 국무총리로 선출되어 제2공화국 출범"],
+        ["민주당 신파·구파 갈등", "여당 내부 분열과 잦은 시위로 정국이 불안"],
+        ["5·16 군사 정변 (1961)", "박정희 중심의 군인들이 정권을 장악, 장면 내각이 약 9개월 만에 붕괴"]
+      ] },
+    { label: "박정희 정부 (제3공화국)", sub: "5·16~제3공화국 · 1961–1972",
+      sum: "5·16 군사 정변으로 집권해 경제 개발과 수출 중심 성장을 추진했고, 3선 개헌으로 집권을 늘렸습니다.",
+      amend: [
+        ["제5차 개헌 (1962.12)", "대통령 직선제, 국회 단원제, 대통령 1회 중임(4년), 국민 투표로 확정(제3공화국 헌법)"],
+        ["제6차 3선 개헌 (1969)", "대통령이 연이어 3기까지 재임 가능, 학생·야당 반대 속에 국민 투표로 통과"]
+      ],
+      policy: [
+        ["국가 재건 최고 회의 (1961~1963)", "군사 정부의 최고 통치 기구, 1963년 민정 이양"],
+        ["경제 개발 5개년 계획 (1962~)", "경공업 중심 수출 주도형 공업화, 제1·2차 계획은 1962~1971년"],
+        ["한·일 협정 (1965)", "국교 정상화, 무상 3억·유상 2억 달러 등을 경제 개발 자금으로 사용, 일본의 사죄가 빠졌다는 비판"],
+        ["베트남 파병 (1965~)", "브라운 각서(1966)로 미국의 경제·군사 원조를 약속받고 외화 획득"],
+        ["국민 교육 헌장 (1968)", "교육의 지침으로 선포"],
+        ["경부 고속도로 개통 (1970)", "서울과 부산을 연결"],
+        ["새마을 운동 (1970)", "'근면·자조·협동'을 내세운 농촌 근대화 운동"]
+      ],
+      event: [
+        ["5·16 군사 정변 (1961)", "군인들이 정권을 장악하고 국가 재건 최고 회의를 구성"],
+        ["6·3 시위 (1964)", "한·일 회담 반대 시위, 정부가 비상계엄 선포"],
+        ["3선 개헌 반대 운동 (1969)", "학생과 야당이 개헌에 반대"],
+        ["전태일 분신 (1970)", "근로기준법 준수를 요구하며 분신, 노동 운동이 활발해짐"],
+        ["광주 대단지 사건 (1971)", "철거민들이 생활 대책을 요구하며 시위"],
+        ["제7대 대통령 선거 (1971)", "박정희가 김대중 후보를 누르고 당선"]
+      ] },
+    { label: "유신 체제", sub: "제4공화국 · 1972–1979",
+      sum: "10월 유신으로 대통령 권한을 크게 강화했습니다. 긴급 조치로 반대를 누르다가 부·마 민주 항쟁과 10·26 사태로 막을 내렸습니다.",
+      amend: [
+        ["제7차 개헌: 유신 헌법 (1972.12) · 대통령 선출", "통일 주체 국민회의에서 간접 선출, 임기 6년, 중임 제한 없음"],
+        ["유신 헌법 · 대통령 권한", "긴급 조치권, 국회 해산권, 국회의원 3분의 1 추천(유신 정우회)"]
+      ],
+      policy: [
+        ["10월 유신 (1972.10)", "국회 해산, 정당 활동 중지, 헌법 일부 효력 정지, 비상계엄 선포 뒤 유신 헌법 마련"],
+        ["긴급 조치 (1974~)", "1호는 유신 헌법 반대·비방·개정 주장을 금지, 영장 없이 체포·구금 가능"],
+        ["중화학 공업화 선언 (1973)", "철강·조선·화학 육성, 포항 제철 준공(1973)"],
+        ["수출 100억 달러 달성 (1977)", "수출 주도 성장의 성과"],
+        ["석유 파동 대응", "1973년 제1차 석유 파동 뒤 중동 건설 진출로 오일 달러 획득"]
+      ],
+      event: [
+        ["김대중 납치 사건 (1973)", "일본에서 야당 지도자가 납치됨"],
+        ["민청학련 사건 (1974)", "유신 반대 학생 운동을 탄압(긴급 조치 4호)"],
+        ["3·1 민주 구국 선언 (1976)", "명동 성당에서 재야 인사들이 유신 철폐를 요구"],
+        ["YH 무역 사건 (1979.8)", "신민당사에서 농성하던 여성 노동자들이 강제 진압됨"],
+        ["부·마 민주 항쟁 (1979.10)", "김영삼 의원직 제명 등을 계기로 부산·마산에서 유신 반대 시위"],
+        ["10·26 사태 (1979)", "박정희 대통령이 사망하며 유신 체제 붕괴"]
+      ] },
+    { label: "전두환 정부", sub: "제5공화국 · 1980–1988",
+      sum: "12·12 사태와 5·18을 거쳐 집권했습니다. 강압 통치와 유화 정책을 함께 썼고, 6월 민주 항쟁 뒤 직선제 개헌을 받아들였습니다.",
+      amend: [
+        ["제8차 개헌 (1980.10)", "대통령 선거인단 간접 선거, 임기 7년 단임(제5공화국 헌법), 국민 투표로 확정"],
+        ["제9차 개헌 (1987.10)", "대통령 직선제와 5년 단임, 6월 민주 항쟁의 결과로 만든 현행 헌법의 바탕"]
+      ],
+      policy: [
+        ["국가 보위 비상 대책 위원회 (1980)", "신군부가 설치한 사실상의 정권 장악 기구, 삼청 교육대 설치"],
+        ["언론 통폐합·언론 기본법 (1980)", "언론사를 강제로 통폐합하고 보도 지침으로 통제"],
+        ["민주 정의당 창당 (1981)", "제5공화국의 여당"],
+        ["유화 정책 (1982~1983)", "야간 통행 금지 해제, 교복 자율화, 프로야구 출범"],
+        ["3저 호황 (1986~1988)", "저유가·저금리·저달러로 수출이 늘어 처음으로 무역 수지 흑자"]
+      ],
+      event: [
+        ["12·12 사태 (1979)", "신군부가 계엄 사령관 정승화를 체포하고 군 지휘권 장악"],
+        ["5·17 비상계엄 확대와 5·18 민주화 운동 (1980)", "계엄 확대 뒤 광주에서 민주화를 요구, 계엄군이 5월 27일 진압"],
+        ["2·12 총선 (1985)", "신한 민주당이 돌풍을 일으켜 제1야당으로 부상"],
+        ["박종철 고문 치사 사건 (1987.1)", "서울대생 박종철이 경찰 조사 중 숨짐"],
+        ["4·13 호헌 조치 (1987)", "개헌 논의를 중단하고 현행 헌법으로 정권을 넘기겠다고 발표"],
+        ["6월 민주 항쟁과 6·29 선언 (1987)", "직선제 개헌을 요구한 시민 항쟁, 노태우가 6·29 선언으로 직선제를 받아들임"]
+      ] }
+  ];
 </script>
-</body>
-</html>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var st = { groups: new Set([0, 1, 2, 3, 4]), star: false, ask: "year", count: 10, mode: "mc", q: [], i: 0, score: 0, wrong: [], answered: false };
+  var STORE = "hanguksa-quiz-wrong";
+
+  function loadWrong() { try { var v = JSON.parse(localStorage.getItem(STORE) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function saveWrong(arr) { try { localStorage.setItem(STORE, JSON.stringify(arr)); } catch (e) {} }
+  function key(e) { return e.y + "|" + e.n; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pool() { return EV.filter(function (e) { return st.groups.has(e.g) && (!st.star || e.s); }); }
+
+  $("#total-count").textContent = EV.length;
+  EV.forEach(function (e) { var m = /\d+월 \d+일(~\d+일)?/.exec(e.dt); e.dl = m ? e.y + "년 " + m[0] : ""; e.k = e.dl ? dkey(e.dl) : 0; });
+  function dkey(l) { var m = /(\d+)년 (\d+)월 (\d+)일/.exec(l); return +m[1] * 10000 + +m[2] * 100 + +m[3]; }
+  function makeDateOptions(e) {
+    var others = shuffle(EV.filter(function (x) { return x.dl && x.dl !== e.dl; }));
+    others.sort(function (a, b) { return Math.abs(a.y - e.y) - Math.abs(b.y - e.y); });
+    var out = [e.dl];
+    others.forEach(function (x) { if (out.length < 4 && out.indexOf(x.dl) < 0) out.push(x.dl); });
+    return out.sort(function (a, b) { return dkey(a) - dkey(b); });
+  }
+
+  /* ---------- 순서·시기 문제 ---------- */
+  var CIRC = ["①", "②", "③", "④", "⑤"], GA = ["(가)", "(나)", "(다)", "(라)", "(마)"], GG = ["ㄱ", "ㄴ", "ㄷ", "ㄹ"];
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function rint(n) { return Math.floor(Math.random() * n); }
+  function ym(e) { var m = /(\d+)년 (\d+)월/.exec(e.dl); return m[1] + ". " + m[2] + "."; }
+  function byK(list) { return list.slice().sort(function (a, b) { return a.k - b.k; }); }
+  function pickN(arr, n) { return shuffle(arr).slice(0, n); }
+  function uniqPool() { var seen = {}; return byK(pool()).filter(function (e) { if (seen[e.k]) return false; seen[e.k] = 1; return true; }); }
+  function barHtml(A, B) {
+    return "<div class=\"tlbar\"><div class=\"anc\"><b>" + esc(A.n) + "</b><small>" + ym(A) + "</small></div><div class=\"ga\">(가)</div><div class=\"anc\"><b>" + esc(B.n) + "</b><small>" + ym(B) + "</small></div></div>";
+  }
+  function expHtml(q) {
+    return "<ol class=\"exl\">" + q.exp.map(function (x) {
+      return "<li><span><span class=\"dt\">" + esc(x.e.dl) + "</span>" + (x.pre ? "<b>" + x.pre + "</b> " : "") + esc(x.e.n) +
+        (x.note ? " <i class=\"tg " + x.cls + "\">" + x.note + "</i>" : "") + "</span><span class=\"xd\">" + esc(x.e.d) + "</span></li>";
+    }).join("") + "</ol>";
+  }
+
+  function genOrder(L) {
+    var m = Math.min(5, L.length), evs = pickN(L, m), order = byK(evs), disp, guard = 0;
+    do { disp = shuffle(evs); guard++; } while (guard < 50 && disp.every(function (e, i) { return e === order[i]; }));
+    var lab = function (e) { return GA[disp.indexOf(e)]; };
+    var correct = order.map(lab), seqs = [correct.join(" - ")];
+    guard = 0;
+    while (seqs.length < 5 && guard++ < 300) {
+      var c = correct.slice(), a = rint(m), b = rint(m);
+      if (a === b) continue;
+      var t = c[a]; c[a] = c[b]; c[b] = t;
+      if (Math.random() < 0.4) { var a2 = rint(m), b2 = rint(m), t2 = c[a2]; c[a2] = c[b2]; c[b2] = t2; }
+      var s = c.join(" - ");
+      if (seqs.indexOf(s) < 0) seqs.push(s);
+    }
+    var opts = shuffle(seqs);
+    return {
+      kind: "seq", tag: "순서", prompt: "다음 사건들을 일어난 순서대로 옳게 나열한 것은?",
+      body: "<ul class=\"bogi\">" + disp.map(function (e, i) { return "<li><b>" + GA[i] + "</b>" + esc(e.n) + "</li>"; }).join("") + "</ul>",
+      opts: opts, ans: opts.indexOf(correct.join(" - ")),
+      sum: "날짜순으로 정리하면 다음과 같습니다.",
+      exp: order.map(function (e) { return { e: e, pre: lab(e) }; }),
+      short: order.map(function (e) { return e.n; }).join(" → ")
+    };
+  }
+
+  function genPeriod(L) {
+    var len = L.length, wantNot = len >= 7 && Math.random() < 0.5, tries = 0;
+    while (tries++ < 80) {
+      var gap = wantNot ? 5 + rint(4) : 2 + rint(5);
+      if (len - gap < 1) continue;
+      var i = rint(len - gap), j = i + gap, A = L[i], B = L[j];
+      var inside = L.slice(i + 1, j), outside = L.slice(0, i).concat(L.slice(j + 1)), evs, target;
+      if (wantNot) {
+        if (!outside.length) continue;
+        target = pickN(outside, 1)[0]; evs = pickN(inside, 4).concat([target]);
+      } else {
+        if (outside.length < 4) continue;
+        target = pickN(inside, 1)[0]; evs = [target].concat(pickN(outside, 4));
+      }
+      var shuf = shuffle(evs);
+      var items = [{ e: A, pre: "", note: "(가)의 앞 기준", cls: "out" }, { e: B, pre: "", note: "(가)의 뒤 기준", cls: "out" }];
+      shuf.forEach(function (e, idx) {
+        var inn = e.k > A.k && e.k < B.k;
+        items.push({ e: e, pre: CIRC[idx], note: inn ? "(가) 시기 안" : "(가) 시기 밖", cls: inn ? "in" : "out" });
+      });
+      items.sort(function (x, y) { return x.e.k - y.e.k; });
+      var prompt = wantNot ? "(가) 시기에 일어난 사건이 아닌 것은?" : "(가) 시기에 일어난 사건은?";
+      return {
+        kind: "per", tag: "시기", prompt: prompt, body: barHtml(A, B),
+        opts: shuf.map(function (e) { return e.n; }), ans: shuf.indexOf(target),
+        sum: "(가)는 " + A.n + "(" + ym(A) + ")부터 " + B.n + "(" + ym(B) + ") 사이입니다.",
+        exp: items, short: prompt + " " + A.n + " ~ " + B.n + " · 정답: " + target.n
+      };
+    }
+    return null;
+  }
+
+  function genCombo(L) {
+    var len = L.length, tries = 0;
+    while (tries++ < 80) {
+      var gap = 3 + rint(5);
+      if (len - gap < 1) continue;
+      var i = rint(len - gap), j = i + gap, A = L[i], B = L[j];
+      var inside = L.slice(i + 1, j), outside = L.slice(0, i).concat(L.slice(j + 1));
+      if (inside.length < 2 || outside.length < 2) continue;
+      var ins = pickN(inside, 2), outs = pickN(outside, 2), disp = shuffle(ins.concat(outs));
+      var idxs = ins.map(function (e) { return disp.indexOf(e); }).sort();
+      var correct = GG[idxs[0]] + ", " + GG[idxs[1]], all = [];
+      for (var a = 0; a < 4; a++) for (var b = a + 1; b < 4; b++) all.push({ a: a, b: b, t: GG[a] + ", " + GG[b] });
+      var wrongs = pickN(all.filter(function (x) { return x.t !== correct; }), 4);
+      var opts = all.filter(function (x) { return x.t === correct || wrongs.indexOf(x) >= 0; }).map(function (x) { return x.t; });
+      var items = [{ e: A, pre: "", note: "(가)의 앞 기준", cls: "out" }, { e: B, pre: "", note: "(가)의 뒤 기준", cls: "out" }];
+      disp.forEach(function (e, idx) {
+        var inn = e.k > A.k && e.k < B.k;
+        items.push({ e: e, pre: GG[idx], note: inn ? "(가) 시기 안" : "(가) 시기 밖", cls: inn ? "in" : "out" });
+      });
+      items.sort(function (x, y) { return x.e.k - y.e.k; });
+      return {
+        kind: "combo", tag: "보기", prompt: "(가) 시기에 있었던 사실만을 <보기>에서 고른 것은?",
+        body: barHtml(A, B) + "<ul class=\"bogi\">" + disp.map(function (e, idx) { return "<li><b>" + GG[idx] + "</b>" + esc(e.n) + "</li>"; }).join("") + "</ul>",
+        opts: opts, ans: opts.indexOf(correct),
+        sum: "(가)는 " + A.n + "(" + ym(A) + ")부터 " + B.n + "(" + ym(B) + ") 사이입니다.",
+        exp: items, short: "(가) = " + A.n + " ~ " + B.n + " · 정답: " + correct
+      };
+    }
+    return null;
+  }
+  function genSeqQ(L) {
+    var S = L.filter(function (e) { return e.s; });
+    var oL = S.length >= 5 ? S : L, pL = S.length >= 8 ? S : L;
+    var r = Math.random(), q = r < 0.34 ? genOrder(oL) : r < 0.67 ? genPeriod(pL) : genCombo(pL);
+    return q || genOrder(oL);
+  }
+
+  function showSeqQ(q) {
+    $("#qera").textContent = "순서·시기";
+    $("#qask").textContent = q.prompt;
+    $("#qname").hidden = true;
+    var body = $("#seq-body"); body.hidden = false; body.innerHTML = q.body;
+    $("#free").hidden = true;
+    var opts = $("#opts"); opts.hidden = false; opts.classList.add("col"); opts.innerHTML = "";
+    q.opts.forEach(function (t, idx) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt txt";
+      var k = document.createElement("span"); k.className = "k"; k.textContent = CIRC[idx];
+      var s = document.createElement("span"); s.className = "t"; s.textContent = t;
+      b.appendChild(k); b.appendChild(s);
+      b.addEventListener("click", function () { answerSeq(idx, b); });
+      opts.appendChild(b);
+    });
+  }
+  function answerSeq(idx, btn) {
+    if (st.answered) return; st.answered = true;
+    var q = st.q[st.i], ok = idx === q.ans;
+    if (ok) st.score++; else st.wrong.push({ q: q, pick: idx });
+    $("#opts").querySelectorAll(".opt").forEach(function (o, k) {
+      o.disabled = true;
+      if (k === q.ans) o.classList.add("good"); else if (o === btn) o.classList.add("bad");
+    });
+    var fb = $("#fb"); fb.className = "fb " + (ok ? "good" : "bad");
+    var html = "<strong>" + (ok ? "정답" : "오답") + " · 정답은 " + CIRC[q.ans] + "</strong>";
+    if (!ok) html += "<p>내가 고른 답: " + CIRC[idx] + " " + esc(q.opts[idx]) + "</p>";
+    html += "<p>" + esc(q.sum) + "</p>" + expHtml(q);
+    fb.innerHTML = html; fb.hidden = false;
+    var nb = $("#next-btn"); nb.textContent = st.i + 1 === st.q.length ? "결과 보기" : "다음 문제"; nb.hidden = false; nb.focus();
+  }
+
+
+  /* setup */
+  function renderChips() {
+    var box = $("#era-chips"); box.innerHTML = "";
+    GROUPS.forEach(function (g, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-pressed", st.groups.has(i));
+      b.innerHTML = g.label + "<small>" + g.range + "</small>";
+      b.addEventListener("click", function () {
+        if (st.groups.has(i)) { if (st.groups.size > 1) st.groups.delete(i); } else st.groups.add(i);
+        renderChips();
+      });
+      box.appendChild(b);
+    });
+    $("#pool-info").textContent = "선택한 범위의 문제 " + pool().length + "개";
+  }
+  function bindSeg(id, onPick) {
+    var seg = $(id);
+    seg.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      onPick(b.dataset.v);
+    });
+  }
+  bindSeg("#count-seg", function (v) { st.count = parseInt(v, 10); });
+  bindSeg("#mode-seg", function (v) { st.mode = v; });
+  bindSeg("#star-seg", function (v) { st.star = v === "1"; renderChips(); });
+  bindSeg("#ask-seg", function (v) {
+    st.ask = v; $("#mode-field").hidden = v !== "year"; $("#ask-note").hidden = v === "year";
+    $("#ask-note").textContent = v === "seq" ? "순서·시기는 ★ 중요 사건을 중심으로 무작위 출제되는 객관식입니다. 전체는 30문제입니다." : "연·월·일은 객관식으로 풉니다.";
+  });
+
+  function refreshWrongBtn() {
+    var ids = new Set(loadWrong());
+    var n = EV.filter(function (e) { return ids.has(key(e)); }).length;
+    $("#wrong-n").textContent = n;
+    $("#wrong-btn").hidden = n === 0;
+  }
+
+  function show(id) {
+    ["#setup", "#quiz", "#result"].forEach(function (s) { $(s).hidden = s !== id; });
+  }
+
+  function start(list) {
+    var n = st.count === 0 ? list.length : Math.min(st.count, list.length);
+    st.q = shuffle(list).slice(0, n);
+    st.i = 0; st.score = 0; st.wrong = [];
+    show("#quiz"); showQ();
+  }
+  $("#start-btn").addEventListener("click", function () {
+    if (st.ask === "seq") {
+      var L = uniqPool();
+      if (L.length < 5) { $("#pool-info").textContent = "순서·시기 문제는 사건이 5개 이상 필요합니다. 범위를 넓혀 주세요."; return; }
+      var n = st.count === 0 ? 30 : st.count, list = [];
+      for (var i = 0; i < n; i++) list.push(genSeqQ(L));
+      start(list); return;
+    }
+    start(pool());
+  });
+  $("#wrong-btn").addEventListener("click", function () {
+    var ids = new Set(loadWrong());
+    var list = EV.filter(function (e) { return ids.has(key(e)); });
+    if (list.length) { var c = st.count; st.count = 0; start(list); st.count = c; }
+  });
+
+  /* quiz */
+  function makeOptions(y) {
+    var c = [];
+    for (var d = -6; d <= 6; d++) { var v = y + d; if (d !== 0 && v >= Y_MIN && v <= Y_MAX) c.push(v); }
+    var opts = [y].concat(shuffle(c).slice(0, 3));
+    return opts.sort(function (a, b) { return a - b; });
+  }
+  function showQ() {
+    var e = st.q[st.i]; st.answered = false;
+    $("#qnum").textContent = (st.i + 1) + " / " + st.q.length;
+    $("#qbar").style.width = (st.i / st.q.length * 100) + "%";
+    $("#err").textContent = "";
+    $("#fb").hidden = true; $("#next-btn").hidden = true;
+    $("#seq-body").hidden = true; $("#qname").hidden = false; $("#stop-box").hidden = true;
+    $("#qask").classList.toggle("qbig", !!e.kind);
+    if (e.kind) { showSeqQ(e); return; }
+    $("#qera").textContent = GROUPS[e.g].label;
+    $("#qname").textContent = e.n;
+    var opts = $("#opts"), free = $("#free");
+    var isDate = st.ask === "date";
+    $("#qask").textContent = isDate ? "이 사건이 일어난 날짜는?" : "이 사건이 일어난 해는?";
+    opts.classList.toggle("col", isDate);
+    if (st.mode === "mc" || isDate) {
+      free.hidden = true; opts.hidden = false; opts.innerHTML = "";
+      (isDate ? makeDateOptions(e) : makeOptions(e.y)).forEach(function (y, idx) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt" + (isDate ? " date" : ""); b.dataset.y = y;
+        b.innerHTML = isDate ? y : y + "<small>년</small>";
+        b.addEventListener("click", function () { answer(y, b); });
+        opts.appendChild(b);
+      });
+    } else {
+      opts.hidden = true; free.hidden = false;
+      var inp = $("#free-in"); inp.value = ""; inp.disabled = false;
+      free.querySelector("button").disabled = false;
+      inp.focus();
+    }
+  }
+  function answer(guess, btn) {
+    if (st.answered) return;
+    st.answered = true;
+    var e = st.q[st.i], correct = st.ask === "date" ? e.dl : e.y, ok = guess === correct;
+    if (ok) st.score++; else st.wrong.push({ e: e, guess: guess });
+    var stored = loadWrong(), k = key(e), at = stored.indexOf(k);
+    if (ok && at >= 0) stored.splice(at, 1);
+    if (!ok && at < 0) stored.push(k);
+    saveWrong(stored);
+
+    if (st.mode === "mc" || st.ask === "date") {
+      $("#opts").querySelectorAll(".opt").forEach(function (o) {
+        o.disabled = true;
+        if (o.dataset.y === String(correct)) o.classList.add("good");
+        else if (o === btn) o.classList.add("bad");
+      });
+    } else {
+      $("#free-in").disabled = true; $("#free").querySelector("button").disabled = true;
+    }
+    var fb = $("#fb");
+    fb.className = "fb " + (ok ? "good" : "bad");
+    fb.innerHTML = "<strong>" + (ok ? "정답" : "오답") + " · <span class=\"num\">" + e.y + "</span>년" + (e.dt ? " " + e.dt : "") + "</strong>" +
+      (ok ? "" : "<p>내가 고른 답: <span class=\"num\">" + guess + "</span>" + (st.ask === "date" ? "" : "년") + "</p>") +
+      "<p>" + e.d + "</p>";
+    fb.hidden = false;
+    var nb = $("#next-btn");
+    nb.textContent = st.i + 1 === st.q.length ? "결과 보기" : "다음 문제";
+    nb.hidden = false; nb.focus();
+  }
+  $("#free").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = $("#free-in").value.trim();
+    if (!/^\d{4}$/.test(v)) { $("#err").textContent = "네 자리 연도를 입력하세요. 예: 1948"; return; }
+    $("#err").textContent = "";
+    answer(parseInt(v, 10), null);
+  });
+  $("#next-btn").addEventListener("click", function () {
+    if (st.i + 1 < st.q.length) { st.i++; showQ(); } else finish();
+  });
+
+  function finish(partial) {
+    $("#qbar").style.width = "100%";
+    show("#result");
+    var total = st.q.length, n = partial || total;
+    $("#r-note").hidden = n >= total;
+    $("#r-note").textContent = "도중에 그만두어서 " + total + "문제 중 " + n + "문제까지 푼 결과입니다.";
+    $("#r-score").textContent = st.score;
+    $("#r-of").textContent = "/ " + n;
+    $("#r-pct").textContent = Math.round(st.score / n * 100) + "%";
+    var ul = $("#r-wrong"); ul.innerHTML = "";
+    st.wrong.forEach(function (w) {
+      var li = document.createElement("li");
+      if (w.q) li.innerHTML = "<span class=\"y\">" + w.q.tag + "</span><span>" + esc(w.q.short) + "</span><span class=\"m\">정답 " + CIRC[w.q.ans] + "</span>";
+      else li.innerHTML = "<span class=\"y\">" + w.e.y + "</span><span>" + w.e.n + "</span><span class=\"m num\">내 답 " + w.guess + "</span>";
+      ul.appendChild(li);
+    });
+    var none = st.wrong.length === 0;
+    $("#r-wrong-wrap").hidden = none; $("#r-perfect").hidden = !none;
+    $("#again-wrong").hidden = none;
+    refreshWrongBtn();
+  }
+  $("#again-wrong").addEventListener("click", function () {
+    var list = st.wrong.map(function (w) { return w.q || w.e; });
+    var c = st.count; st.count = 0; start(list); st.count = c;
+  });
+  $("#again-all").addEventListener("click", function () { show("#setup"); refreshWrongBtn(); });
+  $("#stop-btn").addEventListener("click", function () { $("#stop-box").hidden = !$("#stop-box").hidden; });
+  $("#stop-cont").addEventListener("click", function () { $("#stop-box").hidden = true; });
+  $("#stop-home").addEventListener("click", function () { show("#setup"); refreshWrongBtn(); });
+  $("#stop-result").addEventListener("click", function () {
+    var n = st.i + (st.answered ? 1 : 0);
+    if (n === 0) { show("#setup"); refreshWrongBtn(); } else finish(n);
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if ($("#view-quiz").hidden || $("#quiz").hidden || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var typing = document.activeElement && document.activeElement.tagName === "INPUT";
+    if ((st.mode === "mc" || st.ask !== "year" || (st.q[st.i] && st.q[st.i].kind)) && !st.answered && /^[1-5]$/.test(ev.key) && !typing) {
+      var o = $("#opts").querySelectorAll(".opt")[parseInt(ev.key, 10) - 1];
+      if (o) o.click();
+    }
+  });
+
+  /* tabs */
+  function tab(which) {
+    ["quiz", "gov", "tl"].forEach(function (k) {
+      $("#tab-" + k).setAttribute("aria-selected", k === which);
+      $("#view-" + k).hidden = k !== which;
+    });
+  }
+  $("#tab-quiz").addEventListener("click", function () { tab("quiz"); });
+  $("#tab-gov").addEventListener("click", function () { tab("gov"); });
+  $("#tab-tl").addEventListener("click", function () { tab("tl"); });
+
+  /* timeline */
+  function renderTimeline() {
+    var box = $("#tl-groups"); box.innerHTML = "";
+    GROUPS.forEach(function (g, gi) {
+      var sec = document.createElement("div"); sec.className = "group";
+      sec.innerHTML = "<h2>" + g.label + "<small>" + g.range + "</small></h2>";
+      var ul = document.createElement("ul"); ul.className = "tl";
+      EV.filter(function (e) { return e.g === gi; }).forEach(function (e) {
+        var li = document.createElement("li");
+        var b = document.createElement("button"); b.type = "button"; b.className = "yr"; b.textContent = e.y;
+        b.addEventListener("click", function () { if (ul.classList.contains("masked")) { b.classList.toggle("hid"); li.classList.toggle("yhid", b.classList.contains("hid")); } });
+        var ev = document.createElement("div"); ev.className = "ev";
+        var ym = function (t) { return t.replace(/(\d{4})(년)/g, "<u class=\"ym\" style=\"text-decoration:none\">$1</u>$2"); };
+        ev.innerHTML = "<b>" + (e.s ? "★ " : "") + ym(e.n) + "</b><span>" + (e.dt ? "<i class=\"dt\">" + e.dt + "</i>" : "") + ym(e.d) + "</span>";
+        li.dataset.s = e.s ? "1" : "0"; li.appendChild(b); li.appendChild(ev); ul.appendChild(li);
+      });
+      sec.appendChild(ul); box.appendChild(sec);
+    });
+  }
+  $("#star-only").addEventListener("change", function () {
+    var on = this.checked;
+    document.querySelectorAll("#tl-groups .tl li").forEach(function (li) { li.hidden = on && li.dataset.s !== "1"; });
+    document.querySelectorAll("#tl-groups .group").forEach(function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
+  });
+  $("#mask-toggle").addEventListener("change", function () {
+    var on = this.checked;
+    $("#mask-help").hidden = !on;
+    document.querySelectorAll(".tl").forEach(function (ul) {
+      ul.classList.toggle("masked", on);
+      ul.querySelectorAll(".yr").forEach(function (b) { b.classList.toggle("hid", on); });
+      ul.querySelectorAll("li").forEach(function (li) { li.classList.toggle("yhid", on); });
+    });
+  });
+
+  renderChips(); renderTimeline(); refreshWrongBtn();
+})();
+</script>
+
+<script>
+/* 정부별 퀴즈: [정부 번호, 유형, 문제, 정답, [오답 3개], 해설] */
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var GOV = GS.map(function (g) { return { label: g.label, sub: g.sub }; });
+  var TYPES = ["개헌", "정책", "사건"];
+  var KEYS = ["amend", "policy", "event"];
+  var ROWS = [], CNT = {};
+  GS.forEach(function (g, gi) {
+    KEYS.forEach(function (k, ti) {
+      g[k].forEach(function (r) { ROWS.push({ g: gi, t: TYPES[ti], title: r[0], detail: r[1] }); });
+    });
+  });
+  ROWS.forEach(function (r) { CNT[r.title] = (CNT[r.title] || 0) + 1; });
+  var GQ = [];
+  ROWS.forEach(function (r) {
+    var core = r.title.replace(/\s*\([^)]*\)/g, "");
+    if (r.detail.indexOf(core) < 0) {
+      GQ.push({ g: r.g, t: r.t, kind: "A", key: "A|" + r.g + "|" + r.title + "|" + r.detail.slice(0, 10),
+        q: "\u300c" + r.detail + "\u300d 이 설명에 해당하는 것은?", a: r.title, e: r.title + " — " + r.detail, w: [] });
+    }
+    if (CNT[r.title] === 1) {
+      GQ.push({ g: r.g, t: r.t, kind: "B", key: "B|" + r.title,
+        q: "\u300c" + r.title + "\u300d은(는) 어느 정부 시기의 일일까?", a: GOV[r.g].label, e: r.title + " — " + GOV[r.g].label + ". " + r.detail, w: [] });
+    }
+  });
+  function distract(x) {
+    if (x.kind === "B") {
+      return GOV.map(function (g) { return g.label; }).filter(function (l) { return l !== x.a; }).sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+    }
+    var same = ROWS.filter(function (r) { return r.title !== x.a && r.g === x.g && r.t === x.t; });
+    var sameT = ROWS.filter(function (r) { return r.title !== x.a && r.t === x.t && r.g !== x.g; });
+    var rest = ROWS.filter(function (r) { return r.title !== x.a && r.t !== x.t; });
+    var out = [];
+    [shuffle(same), shuffle(sameT), shuffle(rest)].forEach(function (list) {
+      list.forEach(function (r) { if (out.length < 3 && out.indexOf(r.title) < 0) out.push(r.title); });
+    });
+    return out;
+  }
+
+  var STORE = "hanguksa-gov-wrong";
+  var st = { gov: new Set([0, 1, 2, 3, 4]), types: new Set(TYPES), count: 10, q: [], i: 0, score: 0, wrong: [], answered: false };
+
+  function loadWrong() { try { var v = JSON.parse(localStorage.getItem(STORE) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function saveWrong(arr) { try { localStorage.setItem(STORE, JSON.stringify(arr)); } catch (e) {} }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pool() { return GQ.filter(function (x) { return st.gov.has(x.g) && st.types.has(x.t); }); }
+  function toggle(set, v) { if (set.has(v)) { if (set.size > 1) set.delete(v); } else set.add(v); }
+
+  var gc = $("#gov-count"); if (gc) gc.textContent = GQ.length;
+
+  function renderChips() {
+    var gb = $("#g-gov-chips"); gb.innerHTML = "";
+    GOV.forEach(function (g, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-pressed", st.gov.has(i));
+      b.innerHTML = g.label + "<small>" + g.sub + "</small>";
+      b.addEventListener("click", function () { toggle(st.gov, i); renderChips(); });
+      gb.appendChild(b);
+    });
+    var tb = $("#g-type-chips"); tb.innerHTML = "";
+    TYPES.forEach(function (t) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-pressed", st.types.has(t)); b.textContent = t;
+      b.addEventListener("click", function () { toggle(st.types, t); renderChips(); });
+      tb.appendChild(b);
+    });
+    var n = pool().length;
+    $("#g-pool").textContent = n ? "선택한 조건의 문제 " + n + "개" : "조건에 맞는 문제가 없습니다. 정부나 유형을 바꿔 보세요.";
+    $("#g-start").disabled = n === 0;
+  }
+
+  var seg = $("#g-count-seg");
+  seg.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    st.count = parseInt(b.dataset.v, 10);
+  });
+
+  function refreshWrongBtn() {
+    var ids = new Set(loadWrong());
+    var n = GQ.filter(function (x) { return ids.has(x.key); }).length;
+    $("#g-wrong-n").textContent = n; $("#g-wrong-btn").hidden = n === 0;
+  }
+  function show(id) { ["#g-setup", "#g-quiz", "#g-result"].forEach(function (s) { $(s).hidden = s !== id; }); }
+
+  function start(list, all) {
+    var n = (all || st.count === 0) ? list.length : Math.min(st.count, list.length);
+    st.q = shuffle(list).slice(0, n); st.i = 0; st.score = 0; st.wrong = [];
+    show("#g-quiz"); showQ();
+  }
+
+  function showQ() {
+    var x = st.q[st.i]; st.answered = false; x.w = distract(x);
+    $("#g-qnum").textContent = (st.i + 1) + " / " + st.q.length;
+    $("#g-qbar").style.width = (st.i / st.q.length * 100) + "%";
+    $("#g-tags").innerHTML = (x.kind === "A" ? "&lt;span&gt;" + GOV[x.g].label + "&lt;/span&gt;" : "") + "&lt;span&gt;" + x.t + "&lt;/span&gt;";
+    $("#g-qtext").textContent = x.q;
+    $("#g-fb").hidden = true; $("#g-next").hidden = true; $("#g-stop-box").hidden = true;
+    var box = $("#g-opts"); box.innerHTML = "";
+    shuffle([x.a].concat(x.w)).forEach(function (txt, idx) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt txt"; b.dataset.t = txt;
+      var k = document.createElement("span"); k.className = "k"; k.textContent = idx + 1;
+      var t = document.createElement("span"); t.className = "t"; t.textContent = txt;
+      b.appendChild(k); b.appendChild(t);
+      b.addEventListener("click", function () { answer(txt, b); });
+      box.appendChild(b);
+    });
+  }
+
+  function answer(txt, btn) {
+    if (st.answered) return; st.answered = true;
+    var x = st.q[st.i], ok = txt === x.a;
+    if (ok) st.score++; else st.wrong.push({ x: x, pick: txt });
+    var stored = loadWrong(), at = stored.indexOf(x.key);
+    if (ok && at >= 0) stored.splice(at, 1);
+    if (!ok && at < 0) stored.push(x.key);
+    saveWrong(stored);
+    $("#g-opts").querySelectorAll(".opt").forEach(function (o) {
+      o.disabled = true;
+      if (o.dataset.t === x.a) o.classList.add("good"); else if (o === btn) o.classList.add("bad");
+    });
+    var fb = $("#g-fb"); fb.className = "fb " + (ok ? "good" : "bad"); fb.innerHTML = "";
+    var s = document.createElement("strong"); s.textContent = ok ? "정답" : "오답"; fb.appendChild(s);
+    var p = document.createElement("p"); p.textContent = x.e; fb.appendChild(p);
+    fb.hidden = false;
+    var nb = $("#g-next"); nb.textContent = st.i + 1 === st.q.length ? "결과 보기" : "다음 문제"; nb.hidden = false; nb.focus();
+  }
+
+  function finish(partial) {
+    $("#g-qbar").style.width = "100%"; show("#g-result");
+    var total = st.q.length, n = partial || total;
+    $("#g-r-note").hidden = n >= total;
+    $("#g-r-note").textContent = "도중에 그만두어서 " + total + "문제 중 " + n + "문제까지 푼 결과입니다.";
+    $("#g-r-score").textContent = st.score; $("#g-r-of").textContent = "/ " + n;
+    $("#g-r-pct").textContent = Math.round(st.score / n * 100) + "%";
+    var ul = $("#g-r-wrong"); ul.innerHTML = "";
+    st.wrong.forEach(function (w) {
+      var li = document.createElement("li");
+      var a = document.createElement("span"); a.className = "q"; a.textContent = w.x.q;
+      var b = document.createElement("span"); b.className = "a"; b.textContent = "정답: " + w.x.a;
+      var c = document.createElement("span"); c.className = "m"; c.textContent = "내 답: " + w.pick;
+      li.appendChild(a); li.appendChild(b); li.appendChild(c); ul.appendChild(li);
+    });
+    var none = st.wrong.length === 0;
+    $("#g-r-wrong-wrap").hidden = none; $("#g-r-perfect").hidden = !none; $("#g-again-wrong").hidden = none;
+    refreshWrongBtn();
+  }
+
+  $("#g-start").addEventListener("click", function () { start(pool(), false); });
+  $("#g-wrong-btn").addEventListener("click", function () {
+    var ids = new Set(loadWrong());
+    var list = GQ.filter(function (x) { return ids.has(x.key); });
+    if (list.length) start(list, true);
+  });
+  $("#g-next").addEventListener("click", function () { if (st.i + 1 < st.q.length) { st.i++; showQ(); } else finish(); });
+  $("#g-again-wrong").addEventListener("click", function () { start(st.wrong.map(function (w) { return w.x; }), true); });
+  $("#g-again-all").addEventListener("click", function () { show("#g-setup"); refreshWrongBtn(); });
+  $("#g-stop-btn").addEventListener("click", function () { $("#g-stop-box").hidden = !$("#g-stop-box").hidden; });
+  $("#g-stop-cont").addEventListener("click", function () { $("#g-stop-box").hidden = true; });
+  $("#g-stop-home").addEventListener("click", function () { show("#g-setup"); refreshWrongBtn(); });
+  $("#g-stop-result").addEventListener("click", function () {
+    var n = st.i + (st.answered ? 1 : 0);
+    if (n === 0) { show("#g-setup"); refreshWrongBtn(); } else finish(n);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if ($("#view-gov").hidden || $("#g-quiz").hidden || st.answered || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (/^[1-4]$/.test(ev.key)) {
+      var o = $("#g-opts").querySelectorAll(".opt")[parseInt(ev.key, 10) - 1];
+      if (o) o.click();
+    }
+  });
+
+  /* 정부별 복습 */
+  var SEC = [["amend", "개헌"], ["policy", "정책"], ["event", "사건"]];
+
+  function renderGov() {
+    var box = $("#gv-groups"); box.innerHTML = "";
+    box.className = "stack";
+    GS.forEach(function (g) {
+      var sec = document.createElement("div"); sec.className = "gvg";
+      var h = document.createElement("h2"); h.className = "gvh"; h.textContent = g.label;
+      var sm = document.createElement("small"); sm.textContent = g.sub; h.appendChild(sm);
+      var p = document.createElement("p"); p.className = "gsum"; p.textContent = g.sum;
+      sec.appendChild(h); sec.appendChild(p);
+      SEC.forEach(function (s) {
+        var wrap = document.createElement("div");
+        var t = document.createElement("h3"); t.className = "gsec"; t.textContent = s[1]; wrap.appendChild(t);
+        var ul = document.createElement("ul"); ul.className = "gl";
+        g[s[0]].forEach(function (r) {
+          var li = document.createElement("li"); li.className = "gr";
+          var b = document.createElement("b"); b.textContent = r[0];
+          var c = document.createElement("span"); c.className = "cov"; c.textContent = r[1];
+          c.addEventListener("click", function () { if (box.classList.contains("gv-masked")) c.classList.toggle("hid"); });
+          li.appendChild(b); li.appendChild(c); ul.appendChild(li);
+        });
+        wrap.appendChild(ul); sec.appendChild(wrap);
+      });
+      box.appendChild(sec);
+    });
+  }
+  $("#gv-mask").addEventListener("change", function () {
+    var on = this.checked, box = $("#gv-groups");
+    $("#gv-help").hidden = !on;
+    box.classList.toggle("gv-masked", on);
+    box.querySelectorAll(".cov").forEach(function (c) { c.classList.toggle("hid", on); });
+  });
+  $("#rv-seg").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    $("#rv-year").hidden = b.dataset.v !== "year"; $("#rv-gov").hidden = b.dataset.v !== "gov";
+    $("#rv-seg").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+  });
+
+  renderChips(); refreshWrongBtn(); renderGov();
+})();
+</script>
+
+</body></html>
